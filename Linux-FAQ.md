@@ -20,6 +20,9 @@ This fix assumes that you have the `dotnet-sdk` and `git` packages installed. If
 git clone https://github.com/InfinityGhost/OpenTabletDriver.git
 git clone https://github.com/InfinityGhost/OpenTabletDriver-udev.git
 cd OpenTabletDriver-udev
+mkdir ./.modules
+mkdir ./build
+cp -r ../OpenTabletDriver ./.modules/
 ./build.sh
 sudo mv ./build/30-opentabletdriver.rules /etc/udev/rules.d/30-opentabletdriver.rules
 sudo udevadm control --reload-rules
